@@ -1,0 +1,35 @@
+
+# ==========================================
+# Dynamic Trajectory Simulation
+# MATLAB Project Git Configuration
+# ==========================================
+
+# MATLAB backup and autosave files
+*.asv
+*.m~
+*~
+
+# MATLAB crash and diagnostic files
+matlab_crash_dump.*
+java.log.*
+
+# Generated MATLAB and Simulink build artifacts
+slprj/
+sccprj/
+codegen/
+*.slxc
+*.mex*
+
+# Microsoft Office temporary files
+~$*
+
+# Windows operating system files
+Thumbs.db
+Desktop.ini
+
+# macOS operating system files
+.DS_Store
+
+# Other temporary development files
+*.tmp
+*.bak
