@@ -1,0 +1,29 @@
+
+# ==========================================
+# Dynamic Trajectory Simulation
+# Git File Attributes
+# ==========================================
+
+# MATLAB source files
+# Preserve original line endings while allowing text comparisons
+*.m -text diff
+
+# Repository documentation
+*.md text eol=lf
+
+# Git configuration files
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Original rich text engineering documentation
+*.rtf -text
+
+# Microsoft Office engineering documents
+*.docx binary
+*.pptx binary
+
+# Original engineering visualization files
+*.png binary
+
+# Native MATLAB engineering figure files
+*.fig binary
