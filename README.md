@@ -2,6 +2,7 @@
 # Dynamic Trajectory Simulation Using Numerical Methods
 
 **Author:** Addisyn Carruthers  
+**Project ID:** DTS-01  
 **Project Year:** 2026  
 **Project Type:** Independent Computational Aerospace Engineering Project  
 **Computational Environment:** MATLAB  
@@ -50,9 +51,9 @@ The comparison investigates numerical accuracy, convergence behavior, computatio
 
 An independent International Standard Atmosphere tropospheric model was developed to calculate:
 
-- Atmospheric temperature
-- Atmospheric pressure
-- Atmospheric density
+- Atmospheric temperature.
+- Atmospheric pressure.
+- Atmospheric density.
 
 The atmospheric model is restricted to an altitude range of 0–11,000 m.
 
@@ -88,7 +89,7 @@ The implemented numerical framework was evaluated using a prescribed three-dimen
 
 Both numerical integration methods demonstrated close agreement with the analytical constant-acceleration solution.
 
-![Gravity-Only Trajectory](results/figures/Gravity_Only_Trajectory_01.png)
+![Gravity-Only Trajectory](results-and-plots/Gravity_Only_Trajectory_01.png)
 
 *Figure 1. Comparison of three-dimensional gravity-only motion obtained using RK4 and MATLAB ode45.*
 
@@ -105,7 +106,7 @@ All six state components satisfied the preliminary analytical verification thres
 
 A scalar exponential-decay benchmark was used to investigate the convergence behavior of the custom RK4 implementation.
 
-![RK4 Numerical Convergence](results/figures/RK4_Convergence_Plot.png)
+![RK4 Numerical Convergence](results-and-plots/RK4_Convergence_Plot.png)
 
 *Figure 2. RK4 numerical convergence compared with theoretical fourth-order behavior.*
 
@@ -123,7 +124,7 @@ The observed convergence order approaches the theoretical fourth-order value as 
 
 The atmospheric component reproduces the expected variation of temperature, pressure, and density throughout the modeled tropospheric altitude range.
 
-![International Standard Atmosphere](results/figures/ISA_Atmospheric_Properties.png)
+![International Standard Atmosphere](results-and-plots/ISA_Atmospheric_Properties.png)
 
 *Figure 3. Calculated atmospheric temperature, pressure, and density as functions of altitude.*
 
@@ -131,7 +132,7 @@ The atmospheric component reproduces the expected variation of temperature, pres
 
 The independent aerodynamic model was evaluated under prescribed airflow conditions to investigate the relationship between drag magnitude and environmental parameters.
 
-![Aerodynamic Force Characteristics](results/figures/Aerodynamic_Characteristics.png)
+![Aerodynamic Force Characteristics](results-and-plots/Aerodynamic_Characteristics.png)
 
 *Figure 4. Aerodynamic force variation with airflow velocity, altitude, and atmospheric density.*
 
@@ -141,52 +142,52 @@ The calculated behavior is consistent with the expected quadratic dependence on 
 
 Computational performance was investigated by comparing numerical accuracy and execution runtime across five RK4 time-step configurations and five ode45 tolerance configurations.
 
-![Numerical Solver Performance](results/figures/Solver_Performance_Comparison.png)
+![Numerical Solver Performance](results-and-plots/Solver_Performance_Comparison.png)
 
 *Figure 5. Comparison of computational runtime and maximum sampled numerical error.*
 
-The archived results demonstrate that RK4 achieved shorter execution times for the tested scalar benchmark, while ode45 achieved the smallest sampled numerical error.
+The archived results demonstrate that RK4 achieved shorter execution times across the tested scalar benchmark configurations, while ode45 achieved the smallest sampled numerical error of approximately 2.1378 × 10⁻¹².
 
-These results are conditional on the selected benchmark, computational environment, solver configurations, and output time grids. The archived performance figure and numerical timing table were generated during separate executions.
+These results are conditional on the selected benchmark, computational environment, solver configurations, and output time grids.
+
+The archived performance figure and numerical timing table were generated during separate executions.
 
 ### Environmental Sensitivity Analysis
 
-A one-at-a-time parameter sensitivity investigation was conducted to evaluate the influence of independent input variations on the calculated aerodynamic force.
+A one-at-a-time parameter sensitivity investigation was conducted to evaluate the influence of independent input variations on calculated aerodynamic force.
 
-![Environmental Sensitivity Analysis](results/figures/Environmental_Sensitivity_Plot.png)
+![Environmental Sensitivity Analysis](results-and-plots/Environmental_Sensitivity_Plot.png)
 
 *Figure 6. Normalized aerodynamic force response to independent parameter variations.*
 
-| Parameter | Local Normalized Sensitivity |
-|---|---:|
-| Airspeed | 2 |
-| Atmospheric density | 1 |
-| Drag coefficient | 1 |
-| Reference area | 1 |
+| Parameter | Force Response at −50% Variation | Force Response at +50% Variation | Local Normalized Sensitivity |
+|---|---:|---:|---:|
+| Airspeed | −75% | +125% | 2 |
+| Atmospheric density | −50% | +50% | 1 |
+| Drag coefficient | −50% | +50% | 1 |
+| Reference area | −50% | +50% | 1 |
 
-The sensitivity findings are consistent with the mathematical relationships governing the independent aerodynamic force model. These results do not represent coupled trajectory sensitivity.
+The sensitivity findings are consistent with the mathematical relationships governing the independent aerodynamic force model.
+
+These results do not represent coupled trajectory sensitivity.
 
 ## Computational Verification
 
 Verification activities were incorporated throughout the investigation to assess mathematical consistency and numerical accuracy.
 
-The verification framework includes:
+The verification framework was organized into three principal development phases.
 
-- Scalar analytical solution comparison.
-- Numerical convergence assessment.
-- Six-state constant-gravity analytical comparison.
-- Atmospheric density reference assessment.
-- Atmospheric temperature reference assessment.
-- Zero-airflow aerodynamic force assessment.
-- Quadratic aerodynamic force relationship assessment.
-- Atmospheric density trend verification.
-- Aerodynamic force trend verification.
-- Numerical solver performance benchmarking.
-- Environmental sensitivity consistency assessment.
+| Development Phase | Verification Scope | Principal Findings |
+|---|---|---|
+| [Phase 2](verification/phase-2-numerical/) | Numerical integration and analytical verification | Near fourth-order RK4 convergence and analytical agreement for six-state gravity-only motion |
+| [Phase 3](verification/phase-3-environmental/) | Atmospheric and aerodynamic component verification | All six archived automated environmental checks reported passing |
+| [Phase 4](verification/phase-4-performance-and-sensitivity/) | Solver performance and environmental sensitivity | Benchmark-specific numerical performance comparison and expected component sensitivity relationships |
 
-All six automated environmental component checks reported passing in the original MATLAB execution.
+The verification results support the consistency of the implemented numerical methods and component models within the tested conditions.
 
-The verification results support the consistency of the implemented numerical methods and component models within the tested conditions. Computational verification does not constitute experimental validation.
+Computational verification does not constitute experimental validation.
+
+See the [Computational Verification directory](verification/) for the complete original reports and supporting numerical evidence.
 
 ## Modeling Assumptions and Limitations
 
@@ -211,24 +212,68 @@ The coupled environmental trajectory model, ground-crossing detection, full-flig
 | Directory | Contents |
 |---|---|
 | [documentation](documentation/) | Original project definition, mathematical model, and technical report |
-| [src](src/) | All 14 original MATLAB computational source files |
-| [results](results/) | Original computational results and verification records |
-| [results/figures](results/figures/) | Original engineering figures and editable MATLAB figure files |
-| [results/verification](results/verification/) | Original phase verification reports and supporting numerical evidence |
-| [presentation](presentation/) | Original technical presentation |
-| [FILE_MANIFEST.md](FILE_MANIFEST.md) | Comprehensive engineering file inventory |
-| [MATLAB_REQUIREMENTS.md](MATLAB_REQUIREMENTS.md) | Computational environment and software requirements |
+| [matlab](matlab/) | All 14 original MATLAB computational source files |
+| [results-and-plots](results-and-plots/) | Original engineering visualizations and editable MATLAB figures |
+| [verification](verification/) | Phase-specific verification reports and supporting numerical evidence |
+| [verification/phase-2-numerical](verification/phase-2-numerical/) | Numerical integration, convergence, and gravity-only analytical verification |
+| [verification/phase-3-environmental](verification/phase-3-environmental/) | Atmospheric and aerodynamic component verification |
+| [verification/phase-4-performance-and-sensitivity](verification/phase-4-performance-and-sensitivity/) | Numerical solver benchmarking and environmental sensitivity analysis |
+| [presentation](presentation/) | Original eight-slide technical presentation |
+| [MATLAB_REQUIREMENTS.md](MATLAB_REQUIREMENTS.md) | Computational software requirements and execution instructions |
+| [FILE_MANIFEST.md](FILE_MANIFEST.md) | Comprehensive repository configuration inventory |
+
+## Repository Completeness
+
+| Original Engineering Material | Quantity |
+|---|---:|
+| Engineering documentation | 3 |
+| MATLAB computational source files | 14 |
+| Editable MATLAB figure files | 6 |
+| Original standalone PNG visualizations | 5 |
+| Phase verification reports | 3 |
+| Supporting numerical evidence files | 8 |
+| Technical presentation | 1 |
+| **Total original engineering files** | **40** |
+
+The repository also includes supplementary engineering documentation, Git configuration files, and one additional archived visualization recovered directly from the original Phase 4 Verification Report.
+
+See the [Repository File Manifest](FILE_MANIFEST.md) for the complete configuration inventory.
+
+## MATLAB Execution
+
+The original computational implementation is available in the [matlab directory](matlab/).
+
+Open MATLAB and navigate to the repository's MATLAB source directory:
+
+```matlab
+cd('matlab')
+```
+
+The original executable computational scripts may then be evaluated individually.
+
+| MATLAB Command | Computational Study |
+|---|---|
+| `main` | Three-dimensional gravity-only trajectory |
+| `validation` | Numerical convergence and analytical verification |
+| `atmospherevalidation` | Atmospheric property characterization |
+| `environmentvalidation` | Environmental component verification |
+| `environmentplots` | Aerodynamic force characterization |
+| `solvercomparison` | Numerical solver accuracy and runtime benchmarking |
+| `sensitivityanalysis` | Environmental sensitivity analysis |
+
+Additional software requirements and computational reproducibility considerations are documented in [MATLAB_REQUIREMENTS.md](MATLAB_REQUIREMENTS.md).
 
 ## Technical Competencies
 
 | Engineering Discipline | Demonstrated Competencies |
 |---|---|
 | Engineering Dynamics | Three-dimensional translational motion and state-space representation |
-| Numerical Methods | Runge–Kutta integration, adaptive integration, convergence assessment |
+| Numerical Methods | Runge–Kutta integration, adaptive integration, and convergence assessment |
 | Scientific Computing | MATLAB programming and modular computational development |
 | Atmospheric Modeling | Altitude-dependent atmospheric property calculations |
 | Fluid Mechanics | Aerodynamic drag characterization |
 | Engineering Analysis | Numerical error assessment, computational benchmarking, and sensitivity studies |
+| Systems Engineering | Functional requirements and engineering traceability |
 | Verification | Analytical comparison and component-level acceptance testing |
 | Data Visualization | Three-dimensional trajectory plots and engineering performance visualizations |
 | Technical Communication | Engineering reporting, mathematical documentation, and technical presentation |
@@ -247,16 +292,26 @@ This project demonstrates the application of fundamental engineering dynamics, n
 
 Rather than treating computational modeling as an isolated programming exercise, the investigation emphasizes mathematical formulation, systematic verification, numerical convergence, engineering interpretation, and transparent communication of modeling limitations.
 
-The project provides a documented foundation for further development of coupled environmental trajectory simulation and more comprehensive system-level verification.
+The project establishes a documented foundation for further development of coupled environmental trajectory simulation and more comprehensive system-level verification.
 
 ## Supporting Engineering Documentation
 
-The original engineering documentation provides the detailed mathematical formulations, computational methodology, modeling assumptions, functional requirements, verification procedures, and recorded numerical findings supporting this investigation.
+The original engineering documentation and technical materials provide detailed mathematical formulations, computational methodology, functional requirements, verification procedures, and recorded numerical findings.
 
-See the [engineering documentation](documentation/) and [computational verification records](results/verification/) for the complete archived project materials.
+- [Project Definition](documentation/Project%20Definition.rtf)
+- [Mathematical Model](documentation/Mathematical%20Model.docx)
+- [Technical Report](documentation/Technical%20Report.docx)
+- [Phase 2 Verification Report](verification/phase-2-numerical/Phase%202%20Verification%20Report.docx)
+- [Phase 3 Verification Report](verification/phase-3-environmental/Phase%203%20Verification%20Report.docx)
+- [Phase 4 Verification Report](verification/phase-4-performance-and-sensitivity/Phase%204%20Verification%20Report.docx)
+- [Technical Presentation](presentation/Dynamic%20Trajectory%20Simulation.pptx)
 
 ## Authorship
 
 This independent engineering project was developed by Addisyn Carruthers.
 
-The original engineering documentation, computational source code, generated figures, numerical results, verification records, and technical presentation are preserved within this repository. Supplementary repository documentation supports engineering communication, technical accessibility, and configuration traceability.
+The original engineering documentation, computational source code, generated figures, numerical results, verification records, and technical presentation materials are preserved within this repository.
+
+Supplementary repository documentation supports engineering communication, technical accessibility, configuration management, and engineering file traceability.
+
+The original archived numerical results have not been independently regenerated during repository preparation.
